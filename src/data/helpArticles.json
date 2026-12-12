@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "agentic-ai-workflows",
+    "title": "Agentic AI Workflows That Actually Pay for Themselves",
+    "desc": "Which agentic AI workflows pay for themselves: task selection, guardrails, audit logs, and the three patterns that work — triage, routing, reporting."
+  },
+  {
+    "slug": "ai-agents-for-marketing-ops",
+    "title": "AI Agents for Marketing Ops: Help and Breakage",
+    "desc": "AI agents for marketing ops: a production framework for classification, routing, enrichment, and content QA, with guardrails, fallbacks, and cost budgets."
+  },
+  {
+    "slug": "ai-content-workflows-2026",
+    "title": "AI Content Workflows 2026: Review Gates & Voice",
+    "desc": "How to build AI content workflows in 2026 with human review gates, brand voice controls, and gates you can prove contain the risk."
+  },
+  {
+    "slug": "ai-content-workflows-governance",
+    "title": "AI Content Workflows with a Human Review Gate",
+    "desc": "How to run AI content workflows with governance: draft-stage-publish separation, brand voice checks, fact grounding, the two-role gate, audit trail."
+  },
+  {
+    "slug": "ai-search-optimization-geo-part2",
+    "title": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics",
+    "desc": "Measure GEO/AEO properly: prompt-set design, citation-share baselines, AI crawler access (GPTBot, PerplexityBot) and monthly reporting discipline."
+  },
+  {
+    "slug": "ai-support-chatbot-for-wordpress",
+    "title": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)",
+    "desc": "Runbook for adding an AI support chatbot to WordPress: self-hosted LibreChat or AnythingLLM, RAG over your docs, human handoff rules and cost caps."
+  },
+  {
+    "slug": "braze-canvas-lifecycle-campaigns",
+    "title": "Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement",
+    "desc": "Practitioner guide to Braze Canvas lifecycle campaigns: onboarding, winback and re-engagement with entry rules, branching, conversion tracking."
+  },
+  {
+    "slug": "braze-cross-channel-messaging",
+    "title": "Braze Cross-Channel Messaging: Push, Email, In-App, and Content Cards Together",
+    "desc": "How to coordinate Braze push, email, in-app and Content Cards: subscription states, channel routing, frequency caps and verification checks."
+  },
+  {
+    "slug": "braze-lifecycle-canvas-patterns",
+    "title": "Braze Lifecycle Canvas Patterns for Retention",
+    "desc": "Retention canvas architecture in Braze: onboarding, activation, win-back and dormant re-engagement with entry/exit criteria, frequency caps, metrics."
+  },
+  {
+    "slug": "braze-vs-hubspot-comparison",
+    "title": "Braze vs HubSpot: Choosing by Data Volume, Not by Feature List",
+    "desc": "Braze vs HubSpot by data volume, identity model and ownership, not feature checklists — with decision thresholds, cost modelling and verification steps."
+  },
+  {
+    "slug": "caching-cdn-configuration",
+    "title": "WordPress Caching and CDN Configuration: Complete Guide",
+    "desc": "Configure WordPress caching and CDN properly: page, object and browser layers, Cloudflare cache rules, edge TTL, purge on deploy, hit-rate monitoring."
+  },
+  {
+    "slug": "cold-email-sequence-automation",
+    "title": "Cold Email Sequence Automation That Stays Compliant",
+    "desc": "Build compliant cold email sequences: consent capture, unsubscribe plumbing, SPF/DKIM/DMARC, per-mailbox caps, cadence design and bounce handling."
+  },
+  {
+    "slug": "connect-claude-to-wordpress-mcp-guide-2026",
+    "title": "How to Connect Claude to WordPress with MCP in 2026",
+    "desc": "Connect Claude to WordPress with MCP in 2026: three routes compared, prerequisites, least-privilege AI user setup, application passwords and a verification checklist."
+  },
+  {
+    "slug": "crm-data-hygiene-audit",
+    "title": "CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe",
+    "desc": "A quarterly CRM data hygiene audit: duplicate detection, field decay, ownership gaps, consent decay, and the remediation queue that keeps automation safe."
+  },
+  {
+    "slug": "crm-data-quality-automation",
+    "title": "CRM Data Quality Automation: Dedupe, Enrichment, Decay",
+    "desc": "CRM data quality automation done properly: fuzzy match dedupe, enrichment waterfalls, decay monitoring, consent merge rules."
+  },
+  {
+    "slug": "custom-gpt-style-assistants",
+    "title": "Building Custom GPT-Style Assistants on Your Own Infrastructure",
+    "desc": "Build custom GPT-style assistants on your stack: AnythingLLM or LibreChat, versioned prompts, scoped tools, an evaluation harness and rollout gates."
+  },
+  {
+    "slug": "custom-wordpress-development-when-you-need-it-and-what-it-costs",
+    "title": "Custom WordPress Development: When You Need It and What It Costs",
+    "desc": "When custom WordPress development beats an off-the-shelf theme: business logic, integrations, ownership, cost drivers, and the hire-vs-buy decision for 2026."
+  },
+  {
+    "slug": "database-backup-automation",
+    "title": "Backup Automation for WordPress: Offsite, Tested, Recoverable",
+    "desc": "WordPress backup automation done properly: 3-2-1 with offsite object storage, rclone to B2/S3, retention tiers, encryption, and monthly restore tests."
+  }
+]

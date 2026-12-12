@@ -1,0 +1,6 @@
+{
+  "name": "RelyStack — WordPress Support, Automation & Agentic AI Platform",
+  "description": "Customer-centric WordPress support, WooCommerce optimization, n8n automation, and AI engineering platform with compliant cookie/session/autofill profile hydration, interactive SLA calculator, and security-hardened delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

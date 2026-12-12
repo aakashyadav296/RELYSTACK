@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private AI agents grounded in your own docs and runbooks. | RelyStack</title>
+  <meta name="description" content="Deploy LibreChat, Chroma vector retrieval, and MCP tool bridges on infrastructure you control—complete with citations and human review gates before publishing.">
+  <link rel="stylesheet" href="../css/style.css?v=20261213a">
+  <link rel="stylesheet" href="../css/home-v2.css?v=20261213a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --line: #e2e8f0;
+      --bg-dark: #020617;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { background: #fff; border-bottom: 1px solid var(--line); height: 64px; display: flex; align-items: center; position: sticky; top: 0; z-index: 100; }
+    header .wrap { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; background: var(--teal); color: #fff; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; border: 0; cursor: pointer; }
+    .cta:hover { background: var(--teal-dark); }
+    .cta-sec { display: inline-flex; align-items: center; padding: 12px 20px; background: #fff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .hero { padding: 64px 0; background: #fff; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--teal-dark); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+    h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 18px; max-width: 18ch; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 56ch; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .trust { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); background: #fff; border-bottom: 1px solid var(--line); }
+    .stat { padding: 24px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 28px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 4px; }
+    .sec { padding: 64px 0; }
+    .rows { margin-top: 24px; border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .row p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .form-box { max-width: 740px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 32px; }
+    input, textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-bottom: 14px; }
+    footer { background: var(--bg-dark); color: #cbd5e1; padding: 36px 0; font-size: 13px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 32px; }
+    .step-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+    .step-num { font-family: ui-monospace, monospace; font-size: 12px; color: var(--teal); font-weight: 600; }
+    .step-card h3 { font-size: 18px; font-weight: 700; color: var(--ink); margin: 8px 0 8px; }
+    .step-card p { color: var(--muted); line-height: 1.55; }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-list details { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+    .faq-list summary { padding: 16px 20px; cursor: pointer; font-weight: 600; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list p { padding: 0 20px 20px; color: var(--muted); line-height: 1.6; }
+    @media (max-width: 768px) {
+      .row { grid-template-columns: 1fr; }
+      .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+      header .wrap { padding: 0 16px; }
+      .wrap { padding: 0 16px; }
+    }
+  
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: stretch; }
+    .hero-fig { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0f172a; min-height: 300px; }
+    .hero-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-fig::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,6,23,.88), rgba(2,6,23,.25) 50%, transparent 78%); pointer-events: none; }
+    .hero-fig figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 22px; z-index: 2; }
+    .hero-fig figcaption .k { font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; color: #5eead4; margin: 0; }
+    .hero-fig figcaption .s { font-size: 14px; color: #e2e8f0; margin: 4px 0 0; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-fig { min-height: 240px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28">
+          <rect x="4" y="5" width="20" height="6" rx="2" fill="#0D9488"/>
+          <rect x="8" y="15" width="24" height="6" rx="2" fill="#0F5132"/>
+          <rect x="4" y="25" width="20" height="6" rx="2" fill="#0F172A"/>
+        </svg>
+        <span>RelyStack</span>
+      </a>
+      <a class="cta" href="#lead-form">Plan Your Private AI Stack</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+       <div class="hero-copy">
+        <p class="eyebrow">Agentic AI &amp; Local RAG · Zero External Lock-In · Target Query: private enterprise rag chatbot deployment</p>
+        <h1>Private AI agents grounded in your own docs and runbooks.</h1>
+        <p class="lead">Deploy LibreChat, Chroma vector retrieval, and MCP tool bridges on infrastructure you control—complete with citations and human review gates before publishing.</p>
+        <div class="actions">
+          <a class="cta" href="#lead-form">Plan Your Private AI Stack</a>
+          <a class="cta-sec" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams</a>
+        </div>
+        <p class="trust">Local or hybrid model routing · Full data residency · LibreChat · Chroma · Node.js · Docker · 90+ Free AI Tools</p>
+       </div>
+       <figure class="hero-fig">
+        <img src="../img/capability_server_hardening_1797105506783.jpg" alt="Dedicated server racks powering private RAG vector stores and MCP agents" loading="lazy" decoding="async">
+        <figcaption>
+         <p class="k">Private Vector RAG · Human Review Gate</p>
+         <p class="s">Zero training on your company data; deterministic tool permissions.</p>
+        </figcaption>
+       </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Free AI directory tools</div><div class="stat-val">90+</div></div>
+      <div class="stat"><div class="stat-label">Self-hosted infra modules</div><div class="stat-val">7</div></div>
+      <div class="stat"><div class="stat-label">Data shared to public models</div><div class="stat-val">0%</div></div>
+      <div class="stat"><div class="stat-label">Engineer response SLA</div><div class="stat-val">≤ 12 min</div></div>
+      </div>
+    </div>
+
+    <section class="sec">
+    <div class="wrap">
+      <h2>Common Failure Patterns &amp; Verified Engineering Fixes</h2>
+      <div class="rows">
+        <div class="row"><div><strong>Staff pasting sensitive docs into public AI chat tools</strong><p>Compliance risk across healthcare, education, and client records.</p></div><div>Host LibreChat internally with SSO access control and local vector stores.</div></div>
+        <div class="row"><div><strong>Generic LLM answers hallucinating support policies</strong><p>Inaccurate customer replies and wasted manual cleanup.</p></div><div>Ground responses in Chroma/pgvector indexes with source citations.</div></div>
+        <div class="row"><div><strong>Unchecked AI agents triggering live site changes</strong><p>Broken workflows or unapproved customer emails.</p></div><div>Enforce strict MCP permission scopes and human approval gates.</div></div>
+      </div>
+    </div>
+  </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div style="max-width: 720px; margin: 0 auto 32px; text-align: center;">
+          <p class="eyebrow">02. How Execution Works</p>
+          <h2 style="font-size: clamp(1.75rem,3vw,2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin: 12px 0 0;">Predictable three-step delivery with rollback safety.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><p class="step-num">Step 01</p><h3>Corpus &amp; privacy scoping</h3><p>Select WordPress docs, PDFs, or ticket archives and data boundaries.</p></div><div class="step-card"><p class="step-num">Step 02</p><h3>Vector store &amp; MCP setup</h3><p>Deploy LibreChat + Chroma + n8n bridges inside your private network.</p></div><div class="step-card"><p class="step-num">Step 03</p><h3>Evaluation &amp; review gate</h3><p>Verify citation accuracy and human sign-off rules before rollout.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="lead-form">
+      <div class="wrap">
+        <div class="form-box">
+          <h2>Scope your private RAG or MCP agent deployment</h2>
+          <form onsubmit="event.preventDefault();document.getElementById('confirm').hidden=false;">
+            <input type="email" required placeholder="Work email address" />
+            <input type="url" required placeholder="https://yoursite.com" />
+            <textarea rows="3" required placeholder="e.g. Internal support assistant over WordPress KB + ticket drafts with human approval..."></textarea>
+            <button class="cta" type="submit">Plan Your Private AI Stack</button>
+            <p id="confirm" hidden style="color:#0f766e;font-weight:600;margin-top:14px;">Request logged. Direct triage available via Microsoft Teams or aakashyadav2963@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="background:#fff;">
+      <div class="wrap">
+        <div class="faq-list">
+          <details><summary>Do we have to pay for OpenAI or external LLM seats?</summary><p>Not necessarily. Our stack supports local open-weight models as well as optional API routing—we state clearly up front when a workload benefits from hosted models.</p></details>
+      <details><summary>Can the AI pull answers from WordPress and WooCommerce docs?</summary><p>Yes. We index your WordPress posts, help docs, and structured product catalogs into Chroma or pgvector with automated incremental sync.</p></details>
+      <details><summary>How do you prevent unapproved actions?</summary><p>Every external action—email send, ticket update, or publish—passes through an explicit human review gate inside Teams, n8n, or your admin queue.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28">
+          <rect x="4" y="5" width="20" height="6" rx="2" fill="#0D9488"/>
+          <rect x="8" y="15" width="24" height="6" rx="2" fill="#0F5132"/>
+          <rect x="4" y="25" width="20" height="6" rx="2" fill="#0F172A"/>
+        </svg>
+        <span style="font-weight:700;font-size:15px;color:#fff;">RelyStack</span>
+      </div>
+      <span>Direct Engineering Contact: <a style="color:#5eead4" href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a> · <a style="color:#5eead4" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams Call</a></span>
+    </div>
+  </footer>
+</body>
+</html>
