@@ -1,18 +1,40 @@
 import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import {
+  Activity,
+  Bot,
+  Check,
+  Clock,
+  Cpu,
+  Globe,
+  Lock,
+  Search,
+  Server,
+  ShieldCheck,
+  Users,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { useProfile } from '../context/ProfileContext';
 import {
   AD_CAMPAIGNS,
   BUSINESS_AGENT_OFFERS,
   CRM_LOGOS,
   FLOW_IMAGE,
+  HELP_ARTICLES,
   HERO_IMAGE,
+  LANDING_PAGES,
   LINKEDIN_URL,
+  MANAGED_N8N_TIERS,
+  SERVICES_CATALOG,
   TECH_MARQUEE,
   TEAMS_CHAT_URL,
 } from '../data/relystackData';
 import { AppPage } from '../types';
+import { resolveAppAsset } from '../utils/urlRouter';
 import { HeroCanvas } from './HeroCanvas';
+import { RocketLaunchBanner } from './RocketLaunchBanner';
+import { SmartLeadForm } from './SmartLeadForm';
 
 interface HomeViewProps {
   onNavigate: (page: AppPage, subSlug?: string) => void;
@@ -22,7 +44,7 @@ interface HomeViewProps {
 const AI_SPOTLIGHT_CARDS = [
   {
     id: 'wp',
-    icon: './img/logos/original/wordpress.png',
+    icon: resolveAppAsset('img/logos/original/wordpress.png'),
     title: 'WordPress & CMS Tools',
     count: '20+ utilities',
     desc: 'WP-CLI workflows, wp-config salt & security generators, .htaccess builders, robots.txt & XML sitemap validators, and WooCommerce JSON-LD schema tools.',
@@ -31,7 +53,7 @@ const AI_SPOTLIGHT_CARDS = [
   },
   {
     id: 'mcp',
-    icon: './img/logos/original/n8n.png',
+    icon: resolveAppAsset('img/logos/original/n8n.png'),
     title: 'AI Agents & MCP Servers',
     count: '18+ servers',
     desc: 'Open-source Model Context Protocol servers connecting filesystem, database, browser automation, and CRM tooling with human review gates.',
@@ -40,7 +62,7 @@ const AI_SPOTLIGHT_CARDS = [
   },
   {
     id: 'llm',
-    icon: './img/logos/original/librechat.png',
+    icon: resolveAppAsset('img/logos/original/librechat.png'),
     title: 'Local LLMs & Chrome Built-in AI',
     count: '15+ runners',
     desc: 'On-device model runners, quantised open-weight inference, private Chroma/pgvector RAG stores, and browser-native LanguageModel task matching.',
@@ -49,7 +71,7 @@ const AI_SPOTLIGHT_CARDS = [
   },
   {
     id: 'mkt',
-    icon: './img/logos/original/hubspot.svg',
+    icon: resolveAppAsset('img/logos/original/hubspot.svg'),
     title: 'Marketing, Sales & Site Audit Agents',
     count: '4 business suites',
     desc: 'Autonomous agents that draft SEO/CRM campaigns, qualify leads via WhatsApp/Email, audit Core Web Vitals & links 24/7, and maintain WordPress ops.',
@@ -60,6 +82,7 @@ const AI_SPOTLIGHT_CARDS = [
 
 export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
   const { profile, updateProfile } = useProfile();
+  const { t } = useI18n();
   const [activePillar, setActivePillar] = useState<'p-wp' | 'p-auto' | 'p-ai'>('p-wp');
   const [aiQuery, setAiQuery] = useState('');
 
@@ -98,15 +121,16 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
       <header className="relative flex min-h-[580px] items-center overflow-hidden bg-black py-[76px] text-white">
         <HeroCanvas />
         <div className="relative z-10 mx-auto w-full max-w-[1060px] px-6">
-          <div className="max-w-[650px]">
+          <div className="hero-kicker max-w-[650px]">
             <h1 className="text-balance text-[clamp(2.6rem,1.6rem+4.2vw,4.45rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-white">
-              Technology that keeps your business moving.
+              {t('hero.title', 'Technology that keeps your business moving.')}
             </h1>
             <p className="mt-5 max-w-[60ch] text-[19px] leading-[1.42] tracking-[-0.01em] text-white/75 sm:text-[21px]">
               {profile.firstName ? `Welcome back, ${profile.firstName}. ` : ''}
-              RelyStack is a WordPress, Managed n8n, and IT services practice for teams that need a
-              real engineer, not another ticket queue. We fix sites, run managed workflows, and
-              build marketing, sales &amp; operations AI agents on infrastructure you control.
+              {t(
+                'hero.subtitle',
+                'RelyStack is a WordPress, Managed n8n, and IT services practice for teams that need a real engineer, not another ticket queue. We fix sites, run managed workflows, and build marketing, sales & operations AI agents on infrastructure you control.',
+              )}
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -116,26 +140,29 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0B7A70] px-[22px] py-2.5 text-[15px] font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-[#08655C]"
               >
-                Schedule a Meeting - Teams
+                {t('nav.scheduleMeeting', 'Schedule a Meeting - Teams')}
               </a>
               <button
                 type="button"
                 onClick={() => onOpenLiveChat('WordPress Emergency Support')}
                 className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#0D9488]/70 bg-transparent px-[22px] py-2.5 text-[15px] font-medium text-white transition-all hover:bg-[#0D9488]/10 cursor-pointer"
               >
-                Start Live Chat
+                {t('nav.startLiveChat', 'Start Live Chat')}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('services')}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#0D9488]/70 bg-transparent px-[22px] py-2.5 text-[15px] font-medium text-white transition-all hover:bg-[#0D9488]/10 cursor-pointer"
+                onClick={() => onNavigate('site-check')}
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/25 bg-transparent px-[22px] py-2.5 text-[15px] font-medium text-white transition-all hover:bg-white/10 cursor-pointer"
               >
-                Explore all services ›
+                30s Site Check ›
               </button>
             </div>
 
             <p className="mt-7 text-[14px] leading-[1.5] text-white/60">
-              24/7 support · From $29/30-min · $49/hour · 30-day money-back guarantee · Self-hosted WordPress &amp; Managed n8n
+              {t(
+                'hero.badge',
+                '24/7 support · From $29/30-min · $49/hour · 30-day money-back guarantee · Self-hosted WordPress & Managed n8n',
+              )}
             </p>
           </div>
         </div>
@@ -186,7 +213,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 4-Column Proof Strip matching hv2-proof */}
+      {/* 4-Column Proof Strip matching hv2-proof with icons */}
       <section
         aria-label="Numbers we stand behind"
         className="border-y border-slate-900/12 bg-white"
@@ -194,28 +221,54 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
         <div className="mx-auto max-w-[1060px] px-6">
           <dl className="grid grid-cols-2 md:grid-cols-4">
             <div className="border-b border-slate-900/12 py-6 pr-4 md:border-b-0 md:pr-6">
-              <dt className="text-[12px] font-medium text-[#64748b]">WordPress issues resolved</dt>
-              <dd className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]">
+              <dt className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748b]">
+                <Wrench className="h-3.5 w-3.5 text-[#0D9488]" />
+                <span>WordPress issues resolved</span>
+              </dt>
+              <dd
+                data-count="112000"
+                data-count-suffix="+"
+                className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]"
+              >
                 112,000+
               </dd>
             </div>
             <div className="border-b border-l border-slate-900/12 py-6 pl-5 pr-4 md:border-b-0 md:px-6">
-              <dt className="text-[12px] font-medium text-[#64748b]">Median first response</dt>
-              <dd className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]">
+              <dt className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748b]">
+                <Clock className="h-3.5 w-3.5 text-[#0D9488]" />
+                <span>Median first response</span>
+              </dt>
+              <dd
+                data-count="12"
+                data-count-prefix="≤ "
+                data-count-suffix=" min"
+                className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]"
+              >
                 &le; 12 min
               </dd>
             </div>
             <div className="py-6 pr-4 md:border-l md:border-slate-900/12 md:px-6">
-              <dt className="text-[12px] font-medium text-[#64748b]">Engineers on 24/7 standby</dt>
-              <dd className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]">
+              <dt className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748b]">
+                <Users className="h-3.5 w-3.5 text-[#0D9488]" />
+                <span>Engineers on 24/7 standby</span>
+              </dt>
+              <dd
+                data-count="56"
+                className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]"
+              >
                 56
               </dd>
             </div>
             <div className="border-l border-slate-900/12 py-6 pl-5 md:pl-6">
-              <dt className="text-[12px] font-medium text-[#64748b]">
-                Institutional &amp; college sites
+              <dt className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#64748b]">
+                <Globe className="h-3.5 w-3.5 text-[#0D9488]" />
+                <span>Institutional &amp; college sites</span>
               </dt>
-              <dd className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]">
+              <dd
+                data-count="200"
+                data-count-suffix="+"
+                className="mt-1 font-mono text-[clamp(1.5rem,2.4vw,2rem)] font-bold tabular-nums tracking-[-0.02em] text-[#0f172a]"
+              >
                 200+
               </dd>
             </div>
@@ -224,10 +277,10 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
       </section>
 
       {/* The Practice — Practice Hub Image Left + Engineer Bio Right (hv2-arch) */}
-      <section id="architect" className="bg-white py-16">
+      <section id="architect" className="reveal bg-white py-16">
         <div className="mx-auto max-w-[1060px] px-6">
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
-            <figure className="relative min-h-[300px] overflow-hidden rounded-[14px] border border-slate-900/12 bg-[#0f172a]">
+            <figure className="art-frame relative min-h-[300px] overflow-hidden rounded-[14px] border border-slate-900/12 bg-[#0f172a]">
               <img
                 src={HERO_IMAGE}
                 alt="Aakash Yadav and the RelyStack distributed engineering team collaborating around system topology"
@@ -303,7 +356,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
       </section>
 
       {/* 01. What We Build & Repair (hv2-pillars-grid + right rail) */}
-      <section id="services-home" className="bg-[#f5f5f7] py-16">
+      <section id="services-home" className="reveal bg-[#f5f5f7] py-16">
         <div className="mx-auto max-w-[1060px] px-6">
           <p className="text-[12px] font-semibold tracking-[0.02em] text-[#0D9488]">
             01. What We Build &amp; Repair
@@ -349,7 +402,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 </div>
 
                 {activePillar === 'p-wp' && (
-                  <div role="tabpanel" className="mt-5">
+                  <div role="tabpanel" className="rs-fade-panel mt-5">
                     <p className="text-[12px] font-semibold text-[#0D9488]">
                       Emergency &amp; ongoing WordPress engineering
                     </p>
@@ -379,7 +432,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 )}
 
                 {activePillar === 'p-auto' && (
-                  <div role="tabpanel" className="mt-5">
+                  <div role="tabpanel" className="rs-fade-panel mt-5">
                     <p className="text-[12px] font-semibold text-[#0D9488]">
                       Managed n8n hosting &amp; workflows · Zero per-task tax
                     </p>
@@ -409,7 +462,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 )}
 
                 {activePillar === 'p-ai' && (
-                  <div role="tabpanel" className="mt-5">
+                  <div role="tabpanel" className="rs-fade-panel mt-5">
                     <p className="text-[12px] font-semibold text-[#0D9488]">
                       Marketing, Sales, Website Audit &amp; Website Operations Agents
                     </p>
@@ -472,7 +525,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
 
             {/* Right 5-col Rail: hero-flow.jpg + Production Resolution Windows */}
             <div className="flex flex-col gap-6 lg:col-span-5">
-              <div className="relative flex min-h-[230px] flex-1 flex-col justify-end overflow-hidden rounded-[14px] border border-slate-900/12 bg-[#0f172a]">
+              <div className="art-frame relative flex min-h-[230px] flex-1 flex-col justify-end overflow-hidden rounded-[14px] border border-slate-900/12 bg-[#0f172a]">
                 <img
                   src={FLOW_IMAGE}
                   alt="Infrastructure illustration: cloud hosting, SSL lock, staging and servers"
@@ -500,7 +553,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 </div>
               </div>
 
-              <div className="rounded-[14px] border border-slate-900/12 bg-white p-6">
+              <div className="tile rounded-[14px] border border-slate-900/12 bg-white p-6">
                 <h3 className="text-[13px] font-semibold text-[#0f172a]">
                   Recent production resolution windows
                 </h3>
@@ -517,7 +570,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
                       <i
-                        className="block h-full rounded-full bg-[#0D9488]"
+                        className="rs-bar-fill block h-full rounded-full bg-[#0D9488]"
                         style={{ width: row.w }}
                       />
                     </div>
@@ -529,62 +582,195 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
 
           {/* Business Agents & Managed n8n Commercial Showcase (Preserving hv2-cases flat clean style) */}
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {BUSINESS_AGENT_OFFERS.map((offer) => (
-              <div
-                key={offer.id}
-                className="flex flex-col justify-between rounded-[14px] border border-slate-900/12 bg-white p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-[12px]">
-                    <span className="font-semibold text-[#0D9488]">{offer.category} Agent</span>
-                    <span className="font-mono font-semibold text-[#0f172a]">
-                      {offer.priceLabel}
-                    </span>
+            {BUSINESS_AGENT_OFFERS.map((offer, idx) => {
+              const AgentIcon = [Zap, Bot, Cpu, Lock][idx % 4];
+              return (
+                <div
+                  key={offer.id}
+                  className="tile tile-lift flex flex-col justify-between rounded-[14px] border border-slate-900/12 bg-white p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-[12px]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#0D9488]">
+                        <AgentIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>{offer.category} Agent</span>
+                      </span>
+                      <span className="font-mono font-semibold text-[#0f172a]">
+                        {offer.priceLabel}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-[16px] font-bold leading-[1.3] text-[#0f172a]">
+                      {offer.name}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-[1.55] text-[#334155]">
+                      {offer.summary}
+                    </p>
                   </div>
-                  <h3 className="mt-2 text-[16px] font-bold leading-[1.3] text-[#0f172a]">
-                    {offer.name}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.55] text-[#334155]">
-                    {offer.summary}
-                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-900/12 pt-3.5">
+                    <span className="font-mono text-[11.5px] font-semibold text-[#0F5132]">
+                      {offer.integrations.slice(0, 3).join(' · ')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('checkout', offer.id)}
+                      className="text-[12px] font-semibold text-[#0D9488] hover:underline whitespace-nowrap cursor-pointer"
+                    >
+                      Order ›
+                    </button>
+                  </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-900/12 pt-3.5">
-                  <span className="font-mono text-[11.5px] font-semibold text-[#0F5132]">
-                    {offer.integrations.slice(0, 3).join(' · ')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('agentic-ai')}
-                    className="text-[12px] font-semibold text-[#0D9488] hover:underline whitespace-nowrap cursor-pointer"
-                  >
-                    Deploy ›
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Dedicated Ads Campaigns Quick Bar */}
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-4">
-            {AD_CAMPAIGNS.map((ad) => (
-              <button
-                key={ad.slug}
-                type="button"
-                onClick={() => onNavigate('ads', ad.slug)}
-                className="rounded-[12px] border border-slate-900/12 bg-white/80 p-4 text-left transition-colors hover:border-[#0D9488] cursor-pointer"
-              >
-                <p className="font-mono text-[11.5px] font-semibold text-[#0D9488]">
-                  {ad.startingPrice}
+          {/* Managed n8n Services Tiers ($99 / $249 / $499) */}
+          <div className="mt-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[12px] font-semibold text-[#0D9488]">
+                  Managed n8n Cloud &amp; Self-Hosted Workflows
                 </p>
-                <p className="mt-1 text-[13.5px] font-semibold text-[#0f172a]">{ad.eyebrow}</p>
+                <h3 className="mt-0.5 text-[20px] font-bold tracking-[-0.01em] text-[#0f172a]">
+                  Unlimited workflow executions on private Docker infrastructure
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('n8n')}
+                className="text-[13px] font-semibold text-[#0D9488] hover:underline cursor-pointer"
+              >
+                Compare Managed n8n Specs ›
               </button>
-            ))}
+            </div>
+            <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {MANAGED_N8N_TIERS.map((tier) => (
+                <div
+                  key={tier.id}
+                  className={`tile tile-lift flex flex-col justify-between rounded-[14px] border p-5 ${
+                    tier.featured
+                      ? 'border-[#0D9488] bg-white shadow-sm'
+                      : 'border-slate-900/12 bg-white'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-semibold text-[15px] text-[#0f172a]">{tier.name}</span>
+                      <span className="font-mono text-[18px] font-bold text-[#0B7A70]">
+                        {tier.priceLabel}
+                        <span className="text-[11px] font-normal text-[#64748b]">/mo</span>
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[12px] text-[#64748b]">{tier.periodLabel}</p>
+                    <p className="mt-2.5 text-[13px] leading-[1.55] text-[#334155]">
+                      {tier.summary}
+                    </p>
+                    <ul className="mt-3 space-y-1.5 border-t border-slate-900/10 pt-3 text-[12px] text-[#334155]">
+                      {tier.specs.slice(0, 3).map((sp) => (
+                        <li key={sp} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0D9488]" />
+                          <span>{sp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('checkout', tier.id)}
+                    className="mt-4 w-full rounded-[10px] bg-[#0B7A70] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#08655C] cursor-pointer"
+                  >
+                    Order {tier.priceLabel}/mo
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* Engineering Capability Photo Triad */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                img: resolveAppAsset('img/hero-shield.jpg'),
+                tag: 'Security & WAF Hardening',
+                title: 'Zero-Trust WordPress & Malware Cleanups',
+                desc: 'Full core checksum diffs, malicious cron & backdoor removal, Cloudflare WAF tuning, and least-privilege secret hygiene.',
+                icon: ShieldCheck,
+                target: 'ads' as AppPage,
+                slug: 'wordpress-security-malware',
+              },
+              {
+                img: resolveAppAsset('img/capability_code_recovery_1797105507583.jpg'),
+                tag: 'Emergency Recovery',
+                title: 'PHP Fatal, HTTP 500 & Checkout Repair',
+                desc: 'Surgical stacktrace triage across WooCommerce HPOS, payment gateways, and plugin conflicts in 15–30 minutes.',
+                icon: Activity,
+                target: 'ads' as AppPage,
+                slug: 'emergency-wordpress-support',
+              },
+              {
+                img: resolveAppAsset('img/dashboard-stats.jpg'),
+                tag: 'Performance & Scale',
+                title: 'Core Web Vitals 90+ & Redis Caching',
+                desc: 'Sub-250ms TTFB architecture with Redis object cache, database query indexing, and asset critical-path optimization.',
+                icon: Server,
+                target: 'ads' as AppPage,
+                slug: 'wordpress-speed-optimization',
+              },
+            ].map((cap) => {
+              const CapIcon = cap.icon;
+              return (
+                <article
+                  key={cap.title}
+                  className="tile tile-lift flex flex-col justify-between overflow-hidden rounded-[16px] border border-slate-900/12 bg-white"
+                >
+                  <div className="relative h-44 overflow-hidden bg-slate-900">
+                    <img
+                      src={cap.img}
+                      alt={cap.title}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"
+                    />
+                    <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#5eead4]">
+                      <CapIcon className="h-3.5 w-3.5" />
+                      <span>{cap.tag}</span>
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="text-[16px] font-bold text-[#0f172a]">{cap.title}</h3>
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#475569]">{cap.desc}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(cap.target, cap.slug)}
+                      className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B7A70] hover:underline cursor-pointer"
+                    >
+                      <span>Explore Capability</span>
+                      <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      {/* Interactive Rocket Launch Animation Band */}
+      <RocketLaunchBanner
+        onNavigate={onNavigate}
+        onPrimaryAction={() => onNavigate('checkout', 'quick-fix-30m')}
+      />
+
       {/* 02. Free AI Tools Directory (Exact Dark #090e14 Section matching hv2-aispot) */}
-      <section id="ai-spot" className="border-b border-slate-900/60 bg-[#090e14] py-16 text-white">
+      <section id="ai-spot" className="reveal border-b border-slate-900/60 bg-[#090e14] py-16 text-white">
         <div className="mx-auto max-w-[1060px] px-6">
           <div className="mb-8 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -626,7 +812,7 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
             {filteredAiCards.map((card) => (
               <article
                 key={card.id}
-                className="flex flex-col justify-between rounded-[14px] border border-slate-800 bg-slate-900/75 p-5"
+                className="tile tile-lift flex flex-col justify-between rounded-[14px] border border-slate-800 bg-slate-900/75 p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -655,6 +841,192 @@ export function HomeView({ onNavigate, onOpenLiveChat }: HomeViewProps) {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 03. Dedicated Google Ads & Vertical Landing Pages Hub + Featured Guides */}
+      <section className="reveal border-b border-slate-900/10 bg-white py-16">
+        <div className="mx-auto max-w-[1060px] space-y-12 px-6">
+          <div>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-semibold tracking-[0.02em] text-[#0D9488]">
+                  03. Google Ads &amp; Vertical Landing Pages
+                </p>
+                <h2 className="mt-1 text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold tracking-[-0.02em] text-[#0f172a]">
+                  High-conversion landing pages built for active campaigns.
+                </h2>
+              </div>
+              <div className="flex gap-3 text-xs font-semibold text-[#0D9488]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('ads', AD_CAMPAIGNS[0].slug)}
+                  className="hover:underline cursor-pointer"
+                >
+                  All 7 Google Ads Pages ›
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('lp', LANDING_PAGES[0].slug)}
+                  className="hover:underline cursor-pointer"
+                >
+                  All 9 Landing Pages ›
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {AD_CAMPAIGNS.map((ad) => (
+                <button
+                  key={ad.slug}
+                  type="button"
+                  onClick={() => onNavigate('ads', ad.slug)}
+                  className="tile tile-lift flex flex-col justify-between rounded-[14px] border border-slate-900/12 bg-[#f8fafc] p-4 text-left hover:border-[#0D9488] cursor-pointer"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] font-semibold text-[#0D9488]">
+                      Google Ads · {ad.startingPrice}
+                    </p>
+                    <h3 className="mt-1.5 text-[14.5px] font-bold text-[#0f172a]">{ad.eyebrow}</h3>
+                    <p className="mt-1 line-clamp-2 text-[12.5px] text-[#475569]">{ad.headline}</p>
+                  </div>
+                  <p className="mt-3 text-[11.5px] font-semibold text-[#0B7A70]">
+                    Open Ad Page ›
+                  </p>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {LANDING_PAGES.slice(0, 6).map((lp) => (
+                <button
+                  key={lp.slug}
+                  type="button"
+                  onClick={() => onNavigate('lp', lp.slug)}
+                  className="tile tile-lift rounded-[14px] border border-slate-900/12 bg-white p-4 text-left hover:border-[#0D9488] cursor-pointer"
+                >
+                  <p className="font-mono text-[11px] font-semibold text-[#0D9488]">
+                    {lp.slaTarget}
+                  </p>
+                  <h3 className="mt-1 text-[14.5px] font-bold text-[#0f172a]">{lp.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-[#64748b]">{lp.roiOutcome}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Featured Services + Top Engineering Runbooks */}
+          <div className="grid grid-cols-1 gap-8 border-t border-slate-900/10 pt-10 lg:grid-cols-2">
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-[18px] font-bold text-[#0f172a]">
+                  Featured Services (138+ Catalog)
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('services')}
+                  className="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+                >
+                  Browse All ›
+                </button>
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {SERVICES_CATALOG.slice(0, 5).map((svc) => (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    onClick={() => onNavigate('services', `services/${svc.id}`)}
+                    className="tile flex w-full items-center justify-between gap-3 rounded-[12px] border border-slate-900/12 bg-[#f8fafc] px-4 py-3 text-left hover:border-[#0D9488] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[13.5px] font-semibold text-[#0f172a]">
+                        {svc.name}
+                      </p>
+                      <p className="truncate text-[11.5px] text-[#64748b]">{svc.category}</p>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs font-semibold text-[#0B7A70]">
+                      From ${svc.startingPriceUsd}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between">
+                <h3 className="text-[18px] font-bold text-[#0f172a]">
+                  Top Engineering Runbooks (128+)
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('help-articles')}
+                  className="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+                >
+                  Read Blog ›
+                </button>
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {HELP_ARTICLES.slice(0, 5).map((art) => (
+                  <button
+                    key={art.slug}
+                    type="button"
+                    onClick={() => onNavigate('help-articles', art.slug)}
+                    className="tile flex w-full items-center justify-between gap-3 rounded-[12px] border border-slate-900/12 bg-[#f8fafc] px-4 py-3 text-left hover:border-[#0D9488] cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[13.5px] font-semibold text-[#0f172a]">
+                        {art.title}
+                      </p>
+                      <p className="truncate text-[11.5px] text-[#64748b]">{art.desc}</p>
+                    </div>
+                    <span className="shrink-0 text-xs font-semibold text-[#0D9488]">Guide ›</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. Direct Engineering Intake Form on Homepage */}
+      <section id="intake" className="reveal border-b border-slate-900/10 bg-[#f5f5f7] py-16">
+        <div className="mx-auto max-w-[1060px] px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <p className="text-[12px] font-semibold tracking-[0.02em] text-[#0D9488]">
+                04. Immediate Engineering Intake
+              </p>
+              <h2 className="mt-2 text-balance text-[clamp(1.75rem,3vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#0f172a]">
+                Start a ticket or workflow scope in 60 seconds.
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">
+                Your submission generates a live Ticket ID, captures campaign UTM/GCLID attribution,
+                and routes straight to our Ops Portal CRM for a 15–30 minute response 24/7.
+              </p>
+              <div className="mt-6 space-y-2.5 text-sm text-[#334155]">
+                <p className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-[#0B7A70]" />
+                  <span>Written root-cause summary before billable work</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-[#0B7A70]" />
+                  <span>Pay online via PayPal / Crypto or request invoice</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-[#0B7A70]" />
+                  <span>Direct Microsoft Teams handoff on emergency tickets</span>
+                </p>
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="rounded-[18px] border border-slate-900/12 bg-white p-6 shadow-xs sm:p-8">
+                <SmartLeadForm
+                  defaultServiceName="WordPress, Managed n8n or Business AI Scope"
+                  submitLabel="Create Ticket & Start 15m Review"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

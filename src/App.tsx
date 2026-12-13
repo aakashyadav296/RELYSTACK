@@ -1,98 +1,172 @@
-import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { AdminOpsView } from './components/AdminOpsView';
 import { AdsLandingView } from './components/AdsLandingView';
 import { AgenticAiView } from './components/AgenticAiView';
 import { AiDirectoryView } from './components/AiDirectoryView';
+import { CheckoutView } from './components/CheckoutView';
 import { ConsentBanner } from './components/ConsentBanner';
 import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
 import { HelpArticlesView } from './components/HelpArticlesView';
 import { HomeView } from './components/HomeView';
 import { LegalAndTrackView } from './components/LegalAndTrackView';
+import { LiveChatWidget } from './components/LiveChatWidget';
 import { N8nView } from './components/N8nView';
 import { Navbar } from './components/Navbar';
 import { PricingView } from './components/PricingView';
+import { ServiceFinderModal } from './components/ServiceFinderModal';
 import { ServicesView } from './components/ServicesView';
-import { SmartLeadForm } from './components/SmartLeadForm';
+import { SiteCheckView } from './components/SiteCheckView';
+import { I18nProvider, useI18n } from './context/I18nContext';
 import { ProfileProvider } from './context/ProfileContext';
+import { useMotionEnhancer } from './hooks/useMotionEnhancer';
 import { AppPage } from './types';
+import { apiRequest, getOrCreateVisitorChatSession } from './utils/apiClient';
+import { buildCanonicalPath, parseCurrentUrl } from './utils/urlRouter';
 
 function AppShell() {
-  const [activePage, setActivePage] = useState<AppPage>('home');
-  const [subSlug, setSubSlug] = useState<string | undefined>(undefined);
+  const { locale, setLocale } = useI18n();
+  const [initialRoute] = useState(() => parseCurrentUrl());
+  const [activePage, setActivePage] = useState<AppPage>(initialRoute.page);
+  const [subSlug, setSubSlug] = useState<string | undefined>(initialRoute.subSlug);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatService, setChatService] = useState<string>('WordPress Emergency Support');
-  const [activeLang, setActiveLang] = useState<'en' | 'hi' | 'es' | 'ar'>('en');
+  const [finderOpen, setFinderOpen] = useState(false);
 
+  useMotionEnhancer(activePage, subSlug);
+
+  // Sync URL locale prefix (/hi/, /es/, /ar/) if visited directly
   useEffect(() => {
-    document.documentElement.dir = activeLang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = activeLang;
-  }, [activeLang]);
+    if (initialRoute.localeOverride) {
+      setLocale(initialRoute.localeOverride);
+    }
+  }, [initialRoute.localeOverride, setLocale]);
 
-  const handleNavigate = (page: AppPage, slug?: string) => {
+  // Listen to browser Back/Forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseCurrentUrl();
+      setActivePage(parsed.page);
+      setSubSlug(parsed.subSlug);
+      if (parsed.localeOverride) setLocale(parsed.localeOverride);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [setLocale]);
+
+  // Global keyboard shortcuts: Ctrl/Cmd+K or / opens Service Finder (matching js/finder.js)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setFinderOpen((v) => !v);
+      } else if (
+        e.key === '/' &&
+        !finderOpen &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement?.tagName || '').toUpperCase())
+      ) {
+        e.preventDefault();
+        setFinderOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [finderOpen]);
+
+  // Record analytics pageview on view transition
+  useEffect(() => {
+    const canonical = buildCanonicalPath(activePage, subSlug);
+    const vid = getOrCreateVisitorChatSession();
+    apiRequest('/api/analytics/pageview', {
+      method: 'POST',
+      body: {
+        vid,
+        path: canonical,
+        title: document.title || 'RelyStack',
+        utm_source: new URLSearchParams(window.location.search).get('utm_source') || undefined,
+      },
+      timeoutMs: 2500,
+    }).catch(() => {});
+  }, [activePage, subSlug]);
+
+  const handleNavigate = useCallback((page: AppPage, slug?: string) => {
     setActivePage(page);
     setSubSlug(slug);
-  };
+    const nextPath = buildCanonicalPath(page, slug);
+    const currentFull = `${window.location.pathname}${window.location.search}`;
+    if (currentFull !== nextPath) {
+      try {
+        window.history.pushState({ page, slug }, '', nextPath);
+      } catch {
+        // ignore sandboxed history errors
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
-  const handleOpenLiveChat = (serviceName?: string) => {
+  const handleOpenLiveChat = useCallback((serviceName?: string) => {
     if (serviceName) setChatService(serviceName);
     setChatOpen(true);
-  };
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#1d1d1f]">
+      <div className="wps-progress" aria-hidden="true" />
       <Navbar
         activePage={activePage}
-        onNavigate={(p) => handleNavigate(p)}
+        onNavigate={handleNavigate}
         onOpenLiveChat={() => handleOpenLiveChat()}
+        onOpenFinder={() => setFinderOpen(true)}
       />
 
-      {activeLang !== 'en' && (
-        <div className="border-b border-teal-200 bg-teal-50 px-4 py-2 text-center text-xs text-teal-900">
-          {activeLang === 'hi' &&
-            'हिन्दी मोड सक्रिय — 24/7 WordPress सपोर्ट, Managed n8n और AI एजेंट्स उपलब्ध हैं।'}
-          {activeLang === 'es' &&
-            'Modo Español activo — Soporte WordPress 24/7, n8n gestionado y Agentes de IA disponibles.'}
-          {activeLang === 'ar' &&
-            'تم تفعيل اللغة العربية — دعم ووردبريس على مدار الساعة وخدمات n8n المُدارة ووكلاء الذكاء الاصطناعي.'}
+      {locale !== 'en-US' && (
+        <div className="border-b border-teal-200 bg-teal-50 px-4 py-1.5 text-center text-xs text-teal-900">
+          <span>Active Locale: {locale}</span>
           <button
             type="button"
-            onClick={() => setActiveLang('en')}
+            onClick={() => setLocale('en-US')}
             className="ml-3 font-semibold underline cursor-pointer"
           >
-            English
+            Switch to English (US)
           </button>
         </div>
       )}
 
-      <main className="flex-1">
+      <main key={`${activePage}-${subSlug || 'root'}`} className="rs-fade-panel flex-1">
         {activePage === 'home' && (
-          <HomeView
-            onNavigate={handleNavigate}
-            onOpenLiveChat={handleOpenLiveChat}
-          />
+          <HomeView onNavigate={handleNavigate} onOpenLiveChat={handleOpenLiveChat} />
         )}
         {activePage === 'services' && (
           <ServicesView
+            subSlug={subSlug}
             onNavigate={handleNavigate}
             onOpenLiveChat={handleOpenLiveChat}
           />
         )}
-        {activePage === 'n8n' && <N8nView onOpenLiveChat={handleOpenLiveChat} />}
+        {activePage === 'n8n' && (
+          <N8nView onOpenLiveChat={handleOpenLiveChat} onNavigate={handleNavigate} />
+        )}
         {activePage === 'agentic-ai' && (
-          <AgenticAiView onOpenLiveChat={handleOpenLiveChat} />
+          <AgenticAiView onOpenLiveChat={handleOpenLiveChat} onNavigate={handleNavigate} />
         )}
         {activePage === 'ai-directory' && (
-          <AiDirectoryView onOpenLiveChat={handleOpenLiveChat} />
+          <AiDirectoryView subSlug={subSlug} onOpenLiveChat={handleOpenLiveChat} />
         )}
         {activePage === 'help-articles' && (
           <HelpArticlesView
+            subSlug={subSlug}
             onNavigate={handleNavigate}
             onOpenLiveChat={handleOpenLiveChat}
           />
         )}
+        {activePage === 'site-check' && (
+          <SiteCheckView onNavigate={handleNavigate} onOpenLiveChat={handleOpenLiveChat} />
+        )}
         {activePage === 'pricing' && (
-          <PricingView onOpenLiveChat={handleOpenLiveChat} />
+          <PricingView onOpenLiveChat={handleOpenLiveChat} onNavigate={handleNavigate} />
+        )}
+        {activePage === 'checkout' && (
+          <CheckoutView initialSlug={subSlug} onNavigate={handleNavigate} />
         )}
         {activePage === 'contact' && <ContactView />}
         {(activePage === 'ads' || activePage === 'lp') && (
@@ -112,48 +186,24 @@ function AppShell() {
             onNavigate={handleNavigate}
           />
         )}
+        {(activePage === 'admin' || activePage === 'ops-portal') && (
+          <AdminOpsView initialSection={activePage} />
+        )}
       </main>
 
-      <Footer
-        onNavigate={handleNavigate}
-        activeLang={activeLang}
-        onChangeLang={setActiveLang}
+      <Footer onNavigate={handleNavigate} />
+
+      <LiveChatWidget
+        open={chatOpen}
+        initialService={chatService}
+        onOpenChange={setChatOpen}
       />
 
-      {/* Live Chat / Service Intake Modal */}
-      {chatOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="live-chat-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-        >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#d2d2d7] bg-white p-6 shadow-2xl sm:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-[#e5e5ea] pb-4">
-              <div>
-                <p className="text-xs font-semibold text-[#0D9488]">24/7 Live Engineering Desk</p>
-                <h2 id="live-chat-title" className="mt-1 text-xl font-semibold text-[#1d1d1f]">
-                  Start Live Support or Order
-                </h2>
-              </div>
-              <button
-                type="button"
-                aria-label="Close live chat modal"
-                onClick={() => setChatOpen(false)}
-                className="rounded-lg border border-slate-200 p-2 text-[#424245] hover:bg-[#f5f5f7] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-5">
-              <SmartLeadForm
-                defaultServiceName={chatService}
-                submitLabel="Start Live Session"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <ServiceFinderModal
+        open={finderOpen}
+        onClose={() => setFinderOpen(false)}
+        onNavigate={handleNavigate}
+      />
 
       <ConsentBanner />
     </div>
@@ -162,8 +212,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ProfileProvider>
-      <AppShell />
-    </ProfileProvider>
+    <I18nProvider>
+      <ProfileProvider>
+        <AppShell />
+      </ProfileProvider>
+    </I18nProvider>
   );
 }

@@ -10,6 +10,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scrollbar-color: rgba(120, 120, 128, 0.5) transparent;
   }
 
   body {
@@ -17,9 +18,15 @@
     background: #ffffff;
     color: #1d1d1f;
     -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
   }
 }
 
+/* ── Signature RelyStack Motion System (animations.css + motion.js) ── */
 @keyframes marqueeScroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -36,7 +43,106 @@
   animation-play-state: paused;
 }
 
-/* Browser / Chrome Autofill detection hook (fires animationstart when Chrome injects saved data) */
+@keyframes wpsWord {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wpsFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-kicker > * {
+  animation: wpsWord 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-kicker > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-kicker > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-kicker > *:nth-child(4) { animation-delay: 0.24s; }
+.hero-kicker > *:nth-child(5) { animation-delay: 0.30s; }
+
+.rs-fade-panel {
+  animation: wpsFade 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Monotonic scroll reveals (driven by IntersectionObserver in useMotionEnhancer) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Radial spotlight hover border + subtle card lift */
+.tile {
+  position: relative;
+  overflow: hidden;
+}
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(13, 148, 136, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+.tile:hover::before {
+  opacity: 1;
+}
+.tile-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+.tile:hover .tile-lift,
+.tile-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* 3D pointer tilt frames (art.js pattern) */
+.art-frame {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Top scroll progress path */
+.wps-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  z-index: 1000;
+  background: #0D9488;
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+
+/* Animated resolution bar grow */
+@keyframes rsBarGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.rs-bar-fill {
+  transform-origin: left center;
+  animation: rsBarGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Browser / Chrome Autofill detection hook */
 @keyframes onAutoFillStart {
   from { opacity: 0.99; }
   to { opacity: 1; }
@@ -52,13 +158,304 @@ input:-webkit-autofill:focus {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+/* Rocket Launch Sequence Motion (GPU transform + opacity only) */
+@keyframes rsRocketLiftoff {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  18% {
+    transform: translate3d(-1px, 12px, 0) rotate(-0.8deg);
+  }
+  26% {
+    transform: translate3d(1px, 11px, 0) rotate(0.8deg);
+  }
+  42% {
+    transform: translate3d(0, 2px, 0) scale(1);
+  }
+  72% {
+    transform: translate3d(0, -14px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, -8px, 0) scale(1.01);
+  }
+}
+
+@keyframes rsRocketFloat {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0);
+  }
+}
+
+@keyframes rsThrusterPulse {
+  0%, 100% {
+    transform: scaleY(0.9) scaleX(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.22) scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes rsExhaustPlume {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 38px, 0) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes rsOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rs-rocket-launch {
+  animation:
+    rsRocketLiftoff 1.35s cubic-bezier(0.22, 1, 0.36, 1) both,
+    rsRocketFloat 3.4s ease-in-out 1.35s infinite;
+  will-change: transform;
+}
+
+.rs-rocket-flame {
+  transform-origin: center top;
+  animation: rsThrusterPulse 0.28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.rs-exhaust-puff {
+  animation: rsExhaustPlume 1.1s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.rs-orbit-ring {
+  transform-origin: center;
+  animation: rsOrbitSpin 22s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .rs-marquee-track {
     animation: none;
   }
+  .wps-progress {
+    display: none;
+  }
 }
+
+/* ── Utility: hide scrollbars cleanly on nav strip ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Full-screen Apple-style All Services Mega Overlay (animations.css + mega.js) ── */
+.mega-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  background: linear-gradient(180deg, rgba(6, 10, 24, 0.96), rgba(6, 10, 24, 0.99));
+  backdrop-filter: saturate(180%) blur(26px);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  color: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mega-overlay.is-open {
+  display: block;
+  animation: wpsFade 0.22s ease both;
+}
+.mega-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 22px 32px;
+}
+.mega-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mega-top h2 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #14b8a6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mega-count {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+}
+.mega-sp { flex: 1; }
+.mega-search {
+  width: min(340px, 55vw);
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s ease;
+}
+.mega-search:focus { border-color: rgba(13, 148, 136, 0.7); }
+.mega-search::placeholder { color: rgba(255, 255, 255, 0.45); }
+.mega-collapse,
+.mega-close {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #fff;
+  border-radius: 980px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.mega-collapse:hover,
+.mega-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.mega-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mega-tab {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 980px;
+  padding: 5px 13px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.mega-tab:hover {
+  border-color: rgba(13, 148, 136, 0.5);
+  color: #fff;
+  background: rgba(13, 148, 136, 0.14);
+}
+.mega-tab.on {
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+.mega-actions {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 16px;
+  flex-wrap: wrap;
+}
+.mega-actions a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  padding: 5px 13px;
+  border-radius: 980px;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.12), rgba(139, 92, 246, 0.12));
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.mega-actions a:hover {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.25), rgba(139, 92, 246, 0.25));
+  border-color: rgba(13, 148, 136, 0.65);
+  transform: translateY(-1px);
+}
+.mega-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.mega-cat {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: wpsFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--ci, 0) * 40ms);
+}
+.mega-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.mega-cat-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #14b8a6;
+  letter-spacing: 0.02em;
+}
+.mega-cat-n {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+}
+.mega-cat ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 6px 14px;
+}
+.mega-cat a {
+  display: block;
+  padding: 7px 10px;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.35;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.mega-cat a:hover {
+  color: #fff;
+  background: rgba(13, 148, 136, 0.18);
+  border-color: rgba(13, 148, 136, 0.42);
+}
+.mega-empty {
+  color: rgba(255, 255, 255, 0.55);
+  padding: 36px 0;
+  text-align: center;
+  font-size: 13px;
+}
+.mega-empty a { color: #14b8a6; }
+

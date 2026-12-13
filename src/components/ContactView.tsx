@@ -1,8 +1,42 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Mail, MessageSquare, Trash2 } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  Mail,
+  MessageSquare,
+  PhoneCall,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { useProfile } from '../context/ProfileContext';
 import { CONTACT_EMAIL, TEAMS_CALL_URL, TEAMS_CHAT_URL } from '../data/relystackData';
+import { resolveAppAsset } from '../utils/urlRouter';
+import { HeroCanvas } from './HeroCanvas';
 import { SmartLeadForm } from './SmartLeadForm';
+
+const ESCALATION_TIERS = [
+  {
+    icon: PhoneCall,
+    tier: 'Emergency 15m',
+    price: '$29 / 30-min or Priority',
+    title: 'Site Down, HTTP 500 & Broken Checkout',
+    desc: 'Immediate production containment, debug trace, plugin/theme isolation, and reversible hotfix.',
+  },
+  {
+    icon: Clock,
+    tier: 'Priority 30m',
+    price: 'Care Plans · $195+/mo',
+    title: 'Staged Maintenance & Core Web Vitals',
+    desc: 'Daily backups, staging visual diffs, WooCommerce HPOS tuning, and Cloudflare WAF updates.',
+  },
+  {
+    icon: ShieldCheck,
+    tier: 'Retainer 24/7',
+    price: 'n8n & AI · $99–$2,849/mo',
+    title: 'Dedicated n8n, CRM & Business AI Ops',
+    desc: 'Guaranteed uptime watch, dead-letter queue alerts, and direct Microsoft Teams escalation.',
+  },
+];
 
 export function ContactView() {
   const { profile, tickets, updateProfile, setConsent, clearAllData } = useProfile();
@@ -33,9 +67,10 @@ export function ContactView() {
 
   return (
     <div className="bg-white">
-      <section className="bg-black py-14 text-white">
-        <div className="mx-auto max-w-[1160px] px-6">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      <section className="relative overflow-hidden bg-black py-14 text-white">
+        <HeroCanvas />
+        <div className="hero-kicker relative z-10 mx-auto max-w-[1160px] px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="space-y-6 lg:col-span-5">
               <p className="text-[12px] font-semibold tracking-[0.02em] text-[#5eead4]">
                 Direct Engineering Contact · 24/7 Standby
@@ -48,6 +83,33 @@ export function ContactView() {
                 diagnosis, a fixed quote in writing, and a 30-minute critical response promise — not
                 a ticket number and not a queue.
               </p>
+
+              <div className="art-frame relative h-44 overflow-hidden rounded-2xl border border-white/15 bg-slate-900">
+                <img
+                  src={resolveAppAsset('img/hero_incident_desk_1797105506943.jpg')}
+                  alt="RelyStack 24/7 engineering incident response desk"
+                  width={900}
+                  height={500}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                />
+                <div className="absolute bottom-3.5 left-4 right-4">
+                  <p className="font-mono text-xs font-semibold text-[#5eead4]">
+                    24/7 Incident &amp; Project Desk
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-200">
+                    Direct handoff via Microsoft Teams, email, or instant Ticket ID
+                  </p>
+                </div>
+              </div>
 
               <div className="space-y-3 border-t border-white/15 pt-5 text-sm">
                 <a
@@ -65,7 +127,7 @@ export function ContactView() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 rounded-full border border-[#0D9488]/70 px-5 py-3 font-semibold text-white hover:bg-[#0D9488]/10"
                 >
-                  <MessageSquare className="h-4 w-4 shrink-0 text-[#5eead4]" />
+                  <PhoneCall className="h-4 w-4 shrink-0 text-[#5eead4]" />
                   <span>Start Instant Teams Call</span>
                 </a>
                 <a
@@ -87,6 +149,43 @@ export function ContactView() {
               </p>
               <SmartLeadForm submitLabel="Send Message to Engineering" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SLA Response & Escalation Matrix */}
+      <section className="border-b border-slate-200 bg-[#f8fafc] py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#0B7A70]">
+              Response &amp; Escalation Matrix
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-slate-950">
+              How Tickets Are Routed &amp; Resolved
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {ESCALATION_TIERS.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.tier}
+                  className="tile rounded-2xl border border-slate-200 bg-white p-6"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B7A70]">
+                      <IconComp className="h-4 w-4" />
+                      <span>{item.tier}</span>
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-slate-700">
+                      {item.price}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-slate-950">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

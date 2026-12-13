@@ -1,3 +1,4 @@
+import { SUPPORTED_LOCALES, useI18n } from '../context/I18nContext';
 import {
   CONTACT_EMAIL,
   LINKEDIN_URL,
@@ -10,11 +11,11 @@ import { AppPage } from '../types';
 
 interface FooterProps {
   onNavigate: (page: AppPage, subSlug?: string) => void;
-  activeLang: 'en' | 'hi' | 'es' | 'ar';
-  onChangeLang: (lang: 'en' | 'hi' | 'es' | 'ar') => void;
 }
 
-export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
+  const { locale, setLocale, t } = useI18n();
+
   const go = (page: AppPage, slug?: string) => {
     onNavigate(page, slug);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -57,7 +58,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
             {/* Col 2: Explore */}
             <div className="flex flex-col gap-2">
               <h5 className="mb-1 text-[14px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-                Explore
+                {t('footer.explore', 'Explore')}
               </h5>
               <nav aria-label="Explore" className="flex flex-col items-start gap-2">
                 <button
@@ -65,7 +66,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
                   onClick={() => go('services')}
                   className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
                 >
-                  All services
+                  {t('nav.allServices', 'All services (138+)')}
                 </button>
                 <button
                   type="button"
@@ -86,36 +87,50 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
                   onClick={() => go('ai-directory')}
                   className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
                 >
-                  AI Directory
+                  AI Directory (180+)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('site-check')}
+                  className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
+                >
+                  30s Site Check
                 </button>
                 <button
                   type="button"
                   onClick={() => go('help-articles')}
                   className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
                 >
-                  Help articles
+                  Blog &amp; Knowledge Base (128+)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('ads', 'emergency-wordpress-support')}
+                  className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
+                >
+                  Google Ads Pages (7)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('lp', 'wordpress-maintenance-plans')}
+                  className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
+                >
+                  Vertical Landing Pages (9)
                 </button>
                 <button
                   type="button"
                   onClick={() => go('pricing')}
                   className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
                 >
-                  Pricing plans
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go('track-ticket')}
-                  className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
-                >
-                  Track a request
+                  Pricing &amp; Checkout
                 </button>
               </nav>
             </div>
 
-            {/* Col 3: Connect */}
+            {/* Col 3: Connect & Portals */}
             <div className="flex flex-col gap-2">
               <h5 className="mb-1 text-[14px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-                Connect
+                {t('footer.connect', 'Connect')}
               </h5>
               <nav aria-label="Connect" className="flex flex-col items-start gap-2">
                 <a
@@ -124,7 +139,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
                   rel="noopener noreferrer"
                   className="py-0.5 text-[14px] text-[#424245] transition-colors hover:text-[#0D9488]"
                 >
-                  Teams chat
+                  {t('footer.teamsChat', 'Teams chat')}
                 </a>
                 <a
                   href={TEAMS_CALL_URL}
@@ -142,11 +157,28 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
                 </a>
                 <button
                   type="button"
-                  onClick={() => go('contact')}
+                  onClick={() => go('track-ticket')}
                   className="py-0.5 text-left text-[14px] text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
                 >
-                  Contact form
+                  Track Ticket / Checkout
                 </button>
+                <div className="flex items-center gap-3 text-[13px]">
+                  <button
+                    type="button"
+                    onClick={() => go('admin')}
+                    className="py-0.5 text-left text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
+                  >
+                    Admin Console
+                  </button>
+                  <span aria-hidden="true" className="text-[#c7c7cc]">·</span>
+                  <button
+                    type="button"
+                    onClick={() => go('ops-portal')}
+                    className="py-0.5 text-left text-[#424245] transition-colors hover:text-[#0D9488] cursor-pointer"
+                  >
+                    Ops Portal
+                  </button>
+                </div>
                 <div className="mt-1 flex items-center gap-3.5">
                   <a
                     href={X_URL}
@@ -176,7 +208,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
           </div>
 
           <div className="border-t border-[#e0e0e5] py-6 text-center text-[13px] text-[#6e6e73]">
-            © 2026 RelyStack. Self-hosted WordPress, Managed n8n, and Business AI Services.{' '}
+            {t('footer.copyright', '© 2026 RelyStack. Self-hosted WordPress, Managed n8n, and Business AI Services.')}{' '}
             <a
               href="https://aakashyadav296.github.io/wp-support-services/"
               target="_blank"
@@ -195,7 +227,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
           onClick={() => go('legal', 'privacy-policy')}
           className="mx-1.5 text-[#424245] hover:text-[#0D9488] cursor-pointer"
         >
-          Privacy Policy
+          {t('footer.privacyPolicy', 'Privacy Policy')}
         </button>
         ·
         <button
@@ -203,7 +235,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
           onClick={() => go('legal', 'terms')}
           className="mx-1.5 text-[#424245] hover:text-[#0D9488] cursor-pointer"
         >
-          Terms
+          {t('footer.terms', 'Terms')}
         </button>
         ·
         <button
@@ -219,7 +251,7 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
           onClick={() => go('legal', 'cookie-policy')}
           className="mx-1.5 text-[#424245] hover:text-[#0D9488] cursor-pointer"
         >
-          Cookie Policy
+          {t('footer.cookiePolicy', 'Cookie Policy')}
         </button>
         ·
         <button
@@ -240,32 +272,25 @@ export function Footer({ onNavigate, activeLang, onChangeLang }: FooterProps) {
         ·
         <button
           type="button"
-          onClick={() => go('track-ticket')}
+          onClick={() => go('checkout')}
           className="mx-1.5 text-[#424245] hover:text-[#0D9488] cursor-pointer"
         >
-          Track a Request
+          Checkout
         </button>
         ·{' '}
         <span className="mx-1 text-[#6e6e73]">Language:</span>
-        {(
-          [
-            { code: 'en', label: 'English' },
-            { code: 'hi', label: 'हिन्दी' },
-            { code: 'es', label: 'Español' },
-            { code: 'ar', label: 'العربية' },
-          ] as const
-        ).map((l) => (
+        {SUPPORTED_LOCALES.map((l) => (
           <button
             key={l.code}
             type="button"
-            onClick={() => onChangeLang(l.code)}
+            onClick={() => setLocale(l.code)}
             className={`mx-1 cursor-pointer ${
-              activeLang === l.code
+              locale === l.code
                 ? 'font-semibold text-[#0D9488]'
                 : 'text-[#424245] hover:text-[#0D9488]'
             }`}
           >
-            {l.label}
+            {l.shortLabel}
           </button>
         ))}
       </div>

@@ -134,6 +134,33 @@ export function SmartLeadForm({
         issueSummary: issueSummary.trim(),
         estimatedMonthlyUsd,
       });
+
+      // Mirror into Admin/Ops lead intake pipeline with full Google Ads UTM / GCLID attribution
+      fetch('/api/leads/intake', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'RelyStack-SPA',
+        },
+        body: JSON.stringify({
+          name: `${firstName.trim()} ${lastName.trim()}`.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company: company.trim(),
+          websiteUrl: websiteUrl.trim(),
+          serviceName,
+          slaTier,
+          priority,
+          issueSummary: issueSummary.trim(),
+          ticketId: ticket.id,
+          source: profile.attribution?.gclid
+            ? 'google_ads'
+            : profile.attribution?.utm_source || 'website_form',
+          attribution: profile.attribution || {},
+        }),
+      }).catch(() => {});
+
       setCreatedTicket(ticket);
       setIssueSummary('');
       onSubmitted?.(ticket);

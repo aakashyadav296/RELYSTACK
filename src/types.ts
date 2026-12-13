@@ -5,13 +5,38 @@ export type AppPage =
   | 'agentic-ai'
   | 'ai-directory'
   | 'help-articles'
+  | 'site-check'
   | 'pricing'
+  | 'checkout'
   | 'contact'
   | 'ads'
   | 'lp'
   | 'legal'
   | 'track-ticket'
-  | 'about';
+  | 'about'
+  | 'admin'
+  | 'ops-portal';
+
+export type LocaleCode =
+  | 'en-US'
+  | 'en-GB'
+  | 'en-SG'
+  | 'hi-IN'
+  | 'es-ES'
+  | 'es-419'
+  | 'ar-AE'
+  | 'de-DE'
+  | 'fr-FR'
+  | 'ja-JP'
+  | 'pt-BR';
+
+export interface LocaleOption {
+  code: LocaleCode;
+  shortLabel: string;
+  name: string;
+  region: 'Americas' | 'EMEA' | 'APAC';
+  dir: 'ltr' | 'rtl';
+}
 
 export type ConsentStatus = 'pending' | 'accepted' | 'rejected';
 
@@ -69,6 +94,39 @@ export interface ServiceItem {
   startingPriceUsd: number;
   roiHighlight: string;
   deliverables: string[];
+}
+
+export interface ExtractedServicePage {
+  slug: string;
+  legacyUrl: string;
+  title: string;
+  h1: string;
+  description: string;
+  category: string;
+  headings: string[];
+  paragraphs: string[];
+  bullets: string[];
+}
+
+export interface ExtractedBlogPost {
+  slug: string;
+  legacyUrl: string;
+  title: string;
+  h1: string;
+  description: string;
+  category: string;
+  readTime: string;
+  headings: string[];
+  paragraphs: string[];
+  bullets: string[];
+}
+
+export interface SearchIndexItem {
+  kind: 'service' | 'blog' | 'ai-tool' | 'ad' | 'lp';
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
 }
 
 export interface BusinessAgentOffer {
@@ -176,17 +234,101 @@ export interface SupportTicket {
   id: string;
   firstName: string;
   lastName: string;
+  name?: string;
   email: string;
   phone: string;
   company: string;
   websiteUrl: string;
   serviceName: string;
+  subject?: string;
   slaTier: '4h' | '30m' | '15m';
   priority: 'standard' | 'high' | 'emergency';
   issueSummary: string;
   status: 'open' | 'in_progress' | 'resolved';
+  paymentStatus?: 'unpaid' | 'requested' | 'paid';
+  payLink?: string;
+  coinbaseUrl?: string;
   estimatedMonthlyUsd?: number;
-  attribution?: AttributionData;
+  magicToken?: string;
+  comments?: { id: string; author: string; from: 'admin' | 'client'; text: string; ts: string }[];
   createdAt: string;
   updatedAt: string;
+  attribution?: AttributionData;
 }
+
+export interface PaymentLinkRecord {
+  token: string;
+  checkoutUrl: string;
+  paypalUrl: string;
+  coinbaseUrl: string;
+  amountUsd: number;
+  description: string;
+  method: 'both' | 'paypal' | 'coinbase';
+  ticketId?: string;
+  leadId?: string;
+  recipientName?: string;
+  email?: string;
+  status: 'active' | 'paid';
+  createdAt: string;
+}
+
+export interface ChatMessage {
+  id?: string;
+  from: 'visitor' | 'bot' | 'engineer' | 'admin';
+  text: string;
+  ts: string;
+}
+
+export interface ChatSessionRecord {
+  session: string;
+  name?: string;
+  page?: string;
+  lang?: string;
+  tz?: string;
+  unread?: boolean;
+  updatedAt?: string;
+  messages: ChatMessage[];
+}
+
+export interface AdminLeadRecord {
+  id: string;
+  name: string;
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  websiteUrl?: string;
+  site_url?: string;
+  serviceName?: string;
+  service?: string;
+  packageName?: string;
+  package?: string;
+  estimatedAmountUsd?: number;
+  amount?: number;
+  status: 'new' | 'contacted' | 'qualified' | 'paid' | 'archived';
+  notes?: string;
+  attribution?: AttributionData;
+  payLink?: string;
+  coinbaseUrl?: string;
+  createdAt?: string;
+  created_at?: string;
+  updatedAt?: string;
+}
+
+export interface SiteCheckResult {
+  ok: boolean;
+  source: string;
+  url: string;
+  status: number;
+  ttfbMs: number;
+  score: number;
+  stack: {
+    wordpressDetected: boolean;
+    woocommerceDetected: boolean;
+    server: string;
+    cdnCache: string;
+  };
+  checks: { label: string; pass: boolean; detail: string }[];
+}
+

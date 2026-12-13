@@ -15,10 +15,11 @@ import {
   PricingPlan,
   ServiceItem,
 } from '../types';
+import { resolveAppAsset } from '../utils/urlRouter';
 
-export const HERO_IMAGE = './img/team/practice-hub.jpg';
-export const FLOW_IMAGE = './img/hero-flow.jpg';
-export const LOGO_LIGHT_BG = './img/logo/relystack-logo.png';
+export const HERO_IMAGE = resolveAppAsset('img/team/practice-hub.jpg');
+export const FLOW_IMAGE = resolveAppAsset('img/hero-flow.jpg');
+export const LOGO_LIGHT_BG = resolveAppAsset('img/logo/relystack-logo.png');
 export const HERO_BANNER_IMAGE = heroEngineeringImg;
 export const TEAMS_CHAT_URL = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
 export const TEAMS_CALL_URL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
@@ -27,18 +28,18 @@ export const X_URL = 'https://x.com/Aakash2963';
 export const CONTACT_EMAIL = 'aakashyadav2963@gmail.com';
 
 export const CRM_LOGOS: { name: string; src: string }[] = [
-  { name: 'Salesforce Marketing Cloud', src: './img/logos/original/sfmc.svg' },
-  { name: 'HubSpot', src: './img/logos/original/hubspot.svg' },
-  { name: 'Pardot', src: './img/logos/original/pardot.png' },
-  { name: 'Braze', src: './img/logos/original/braze.png' },
-  { name: 'Marketo', src: './img/logos/original/marketo.png' },
-  { name: 'Klaviyo', src: './img/logos/original/klaviyo.svg' },
-  { name: 'Salesforce', src: './img/logos/original/salesforce.png' },
-  { name: 'Zoho', src: './img/logos/original/zoho.png' },
-  { name: 'Dynamics 365', src: './img/logos/original/dynamics365.png' },
-  { name: 'Freshsales CRM', src: './img/logos/original/freshsales.png' },
-  { name: 'SugarCRM', src: './img/logos/original/sugarcrm.png' },
-  { name: 'Copper CRM', src: './img/logos/original/copper.png' },
+  { name: 'Salesforce Marketing Cloud', src: resolveAppAsset('img/logos/original/sfmc.svg') },
+  { name: 'HubSpot', src: resolveAppAsset('img/logos/original/hubspot.svg') },
+  { name: 'Pardot', src: resolveAppAsset('img/logos/original/pardot.png') },
+  { name: 'Braze', src: resolveAppAsset('img/logos/original/braze.png') },
+  { name: 'Marketo', src: resolveAppAsset('img/logos/original/marketo.png') },
+  { name: 'Klaviyo', src: resolveAppAsset('img/logos/original/klaviyo.svg') },
+  { name: 'Salesforce', src: resolveAppAsset('img/logos/original/salesforce.png') },
+  { name: 'Zoho', src: resolveAppAsset('img/logos/original/zoho.png') },
+  { name: 'Dynamics 365', src: resolveAppAsset('img/logos/original/dynamics365.png') },
+  { name: 'Freshsales CRM', src: resolveAppAsset('img/logos/original/freshsales.png') },
+  { name: 'SugarCRM', src: resolveAppAsset('img/logos/original/sugarcrm.png') },
+  { name: 'Copper CRM', src: resolveAppAsset('img/logos/original/copper.png') },
 ];
 
 export const CRM_PLATFORMS = CRM_LOGOS.map((c) => c.name);
